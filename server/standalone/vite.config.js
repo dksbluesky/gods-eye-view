@@ -39,7 +39,7 @@ export function standaloneConfig(
 ) {
   applyEnvFiles(() => loadEnv(mode, root, ''));
   const tools = standaloneVoiceTools();
-  return createBrowserViteConfig({
+  const config = createBrowserViteConfig({
     plugins: [
       ...localProviderPlugins({
         realtime: { tools },
@@ -61,6 +61,18 @@ export function standaloneConfig(
     allowedHosts: resolveAllowedHosts(process.env.GEV_ALLOWED_HOSTS),
     command,
   });
+
+  if (command === 'serve') {
+    config.server = {
+      ...config.server,
+      headers: {
+        ...config.server?.headers,
+        'Cache-Control': 'no-store',
+      },
+    };
+  }
+
+  return config;
 }
 
 export default defineConfig(standaloneConfig);
