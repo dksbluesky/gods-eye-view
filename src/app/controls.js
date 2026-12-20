@@ -1,6 +1,7 @@
 import { catalogControlServices } from './catalog.js';
 import { StyleManager } from '../ui/composition.js';
-import { applyStartView, START_VIEW } from '../camera.js';
+import { applyStartView, START_VIEW, TAIWAN_START_VIEW } from '../camera.js';
+import { mountTaiwanAircraftPicker } from '../ui/taiwanAircraftPicker.js';
 import { initCockpitCloudEffects } from '../cockpitCloudEffects.js';
 import { createViewSky } from '../viewSky.js';
 import { createViewFrameRate } from '../viewFrameRate.js';
@@ -57,7 +58,7 @@ export function createApplicationControls({
   defer,
   initialShareCode = null,
   localePicker = true,
-  startView = START_VIEW,
+  startView = TAIWAN_START_VIEW,
   homeView = startView,
   startLayers = [],
 }) {
@@ -107,6 +108,7 @@ export function createApplicationControls({
   defer(() => viewFrameRate.destroy());
   const viewQuality = createViewQuality({ store, quality: renderer?.quality });
   defer(() => viewQuality.destroy());
+  defer(mountTaiwanAircraftPicker({ catalog }));
 
   loaderStatus.textContent = styleManager.hasShareState
     ? t('Restoring shared view...')

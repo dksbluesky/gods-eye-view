@@ -12,6 +12,16 @@ export const START_VIEW = Object.freeze({
 });
 
 /**
+ * Default Taiwan-first start view: centred on Taiwan (~23.7N, 121.0E)
+ * at an altitude showing the whole island.
+ */
+export const TAIWAN_START_VIEW = Object.freeze({
+  lon: 121.0,
+  lat: 23.7,
+  height: 650000,
+});
+
+/**
  * Put the camera at a start view without a flight. A host may pass a city
  * (`{ lon, lat, height, heading?, pitch? }`, angles in degrees) instead of
  * the planet.
