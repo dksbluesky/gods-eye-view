@@ -1,3 +1,6 @@
+import { applicationPinia } from './vueRuntime.js';
+import { useEntityCardStore } from './stores/entityCard.js';
+
 const TAIWAN_CENTER = { lat: 23.7, lon: 121.0 };
 const TAIWAN_RADIUS_KM = 300;
 const REFRESH_MS = 3000;
@@ -261,6 +264,7 @@ export function mountTaiwanAircraftPicker({ catalog, doc = document }) {
             distKm,
             isMil,
             layer,
+            layerId: isMilitaryLayer ? 'military' : 'flights',
           });
         }
       }
@@ -282,7 +286,7 @@ export function mountTaiwanAircraftPicker({ catalog, doc = document }) {
     }
 
     const frag = doc.createDocumentFragment();
-    for (const { rec, distKm, isMil, layer } of items) {
+    for (const { rec, distKm, isMil, layer, layerId } of items) {
       const btn = doc.createElement('button');
       btn.type = 'button';
       btn.className = `tw-picker-item${isMil ? ' is-military' : ''}`;
@@ -306,7 +310,9 @@ export function mountTaiwanAircraftPicker({ catalog, doc = document }) {
 
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
-        if (typeof layer?.pickById === 'function') {
+        const cardStore = useEntityCardStore(applicationPinia());
+        const opened = cardStore?.open?.({ layerId, id: rec.icao24 });
+        if (!opened && typeof layer?.pickById === 'function') {
           layer.pickById(rec.icao24, { origin: 'user', center: true });
         }
         if (typeof window !== 'undefined' && window.innerWidth <= 640) {
